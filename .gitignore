@@ -1,0 +1,12 @@
+.env
+bin/
+obj/
+node_modules/
+frontend/dist/
+frontend/.angular/
+veri/
+.DS_Store
+
+# Yerel deneme hesapları ve iç dokümanlar depoya eklenmez
+backend/test/deneme-hesaplari.json
+*Gereksinim Dok*.md

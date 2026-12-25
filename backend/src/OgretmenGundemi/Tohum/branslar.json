@@ -1,0 +1,360 @@
+[
+  {
+    "kod": "sinif",
+    "ad": "Sınıf Öğretmenliği",
+    "sorguEn": "primary school teaching",
+    "sorguTr": "ilkokul sınıf öğretmeni",
+    "anahtarlar": [
+      "primary school",
+      "elementary school",
+      "primary teacher",
+      "elementary teacher",
+      "early literacy",
+      "phonics",
+      "ilkokul",
+      "sınıf öğretmen"
+    ]
+  },
+  {
+    "kod": "ilkogretim-matematik",
+    "ad": "İlköğretim Matematik",
+    "sorguEn": "elementary middle school mathematics teaching",
+    "sorguTr": "ortaokul matematik öğretimi",
+    "anahtarlar": [
+      "math",
+      "numeracy",
+      "algebra",
+      "geometry",
+      "matematik"
+    ]
+  },
+  {
+    "kod": "lise-matematik",
+    "ad": "Lise Matematik",
+    "sorguEn": "high school mathematics teaching",
+    "sorguTr": "lise matematik öğretimi",
+    "anahtarlar": [
+      "math",
+      "calculus",
+      "algebra",
+      "geometry",
+      "statistics",
+      "matematik"
+    ]
+  },
+  {
+    "kod": "fen-bilimleri",
+    "ad": "Fen Bilimleri",
+    "sorguEn": "science education school teaching",
+    "sorguTr": "fen bilimleri öğretimi",
+    "anahtarlar": [
+      "science education",
+      "science teacher",
+      "science class",
+      "stem",
+      "physics",
+      "chemistry",
+      "biology",
+      "fen bilim",
+      "fizik",
+      "kimya",
+      "biyoloji"
+    ]
+  },
+  {
+    "kod": "turkce",
+    "ad": "Türkçe",
+    "sorguEn": "reading writing literacy instruction",
+    "sorguTr": "türkçe dersi okuma yazma",
+    "anahtarlar": [
+      "literacy",
+      "reading",
+      "writing instruction",
+      "language arts",
+      "türkçe",
+      "okuma",
+      "okuryazarlık"
+    ]
+  },
+  {
+    "kod": "sosyal-bilgiler",
+    "ad": "Sosyal Bilgiler",
+    "sorguEn": "social studies history civics teaching",
+    "sorguTr": "sosyal bilgiler dersi",
+    "anahtarlar": [
+      "social studies",
+      "civics",
+      "history teach",
+      "history class",
+      "geography",
+      "sosyal bilgiler",
+      "tarih dersi",
+      "coğrafya"
+    ]
+  },
+  {
+    "kod": "ingilizce",
+    "ad": "İngilizce",
+    "sorguEn": "English language teaching EFL",
+    "sorguTr": "ingilizce öğretimi yabancı dil",
+    "anahtarlar": [
+      "english language teaching",
+      "efl",
+      "esl",
+      "language learning",
+      "language learners",
+      "tesol",
+      "ingilizce",
+      "yabancı dil"
+    ]
+  },
+  {
+    "kod": "bilisim",
+    "ad": "Bilişim Teknolojileri",
+    "sorguEn": "computer science education coding school",
+    "sorguTr": "bilişim teknolojileri kodlama eğitimi",
+    "anahtarlar": [
+      "computer science",
+      "coding",
+      "programming",
+      "robotics",
+      "digital literacy",
+      "bilişim",
+      "kodlama",
+      "robotik"
+    ]
+  },
+  {
+    "kod": "okul-oncesi",
+    "ad": "Okul Öncesi",
+    "sorguEn": "early childhood education preschool",
+    "sorguTr": "okul öncesi eğitim",
+    "anahtarlar": [
+      "preschool",
+      "early childhood",
+      "kindergarten",
+      "pre-k",
+      "okul öncesi",
+      "anaokulu"
+    ]
+  },
+  {
+    "kod": "ozel-egitim",
+    "ad": "Özel Eğitim",
+    "sorguEn": "special education inclusive classroom",
+    "sorguTr": "özel eğitim kaynaştırma",
+    "anahtarlar": [
+      "special education",
+      "special needs",
+      "inclusive",
+      "dyslexia",
+      "autism",
+      "disabilit",
+      "özel eğitim",
+      "kaynaştırma"
+    ]
+  },
+  {
+    "kod": "rehberlik",
+    "ad": "Rehberlik ve Psikolojik Danışmanlık",
+    "sorguEn": "school counseling student wellbeing",
+    "sorguTr": "okul rehberlik psikolojik danışmanlık",
+    "anahtarlar": [
+      "school counsel",
+      "counselor",
+      "wellbeing",
+      "well-being",
+      "mental health",
+      "rehberlik",
+      "psikolojik danış"
+    ]
+  },
+  {
+    "kod": "fizik",
+    "ad": "Fizik",
+    "sorguEn": "physics education high school teaching",
+    "sorguTr": "fizik dersi öğretimi lise",
+    "anahtarlar": [
+      "physics",
+      "fizik"
+    ]
+  },
+  {
+    "kod": "kimya",
+    "ad": "Kimya",
+    "sorguEn": "chemistry education high school teaching",
+    "sorguTr": "kimya dersi öğretimi lise",
+    "anahtarlar": [
+      "chemistry",
+      "chemical",
+      "kimya"
+    ]
+  },
+  {
+    "kod": "biyoloji",
+    "ad": "Biyoloji",
+    "sorguEn": "biology education high school teaching",
+    "sorguTr": "biyoloji dersi öğretimi lise",
+    "anahtarlar": [
+      "biology",
+      "life science",
+      "genetics",
+      "biyoloji"
+    ]
+  },
+  {
+    "kod": "edebiyat",
+    "ad": "Türk Dili ve Edebiyatı",
+    "sorguEn": "literature teaching high school reading writing",
+    "sorguTr": "türk dili ve edebiyatı dersi",
+    "anahtarlar": [
+      "literature",
+      "writing instruction",
+      "reading",
+      "poetry",
+      "novel",
+      "edebiyat"
+    ]
+  },
+  {
+    "kod": "tarih",
+    "ad": "Tarih",
+    "sorguEn": "history teaching school",
+    "sorguTr": "tarih dersi öğretimi",
+    "anahtarlar": [
+      "history teach",
+      "history class",
+      "history lesson",
+      "history education",
+      "tarih dersi",
+      "tarih öğret"
+    ]
+  },
+  {
+    "kod": "cografya",
+    "ad": "Coğrafya",
+    "sorguEn": "geography education school teaching",
+    "sorguTr": "coğrafya dersi öğretimi",
+    "anahtarlar": [
+      "geography",
+      "climate education",
+      "coğrafya"
+    ]
+  },
+  {
+    "kod": "felsefe",
+    "ad": "Felsefe",
+    "sorguEn": "philosophy teaching school critical thinking",
+    "sorguTr": "felsefe dersi öğretimi",
+    "anahtarlar": [
+      "philosophy",
+      "critical thinking",
+      "ethics education",
+      "felsefe"
+    ]
+  },
+  {
+    "kod": "almanca",
+    "ad": "Almanca",
+    "sorguEn": "German language teaching foreign language",
+    "sorguTr": "almanca öğretimi yabancı dil",
+    "anahtarlar": [
+      "german language",
+      "foreign language",
+      "language learning",
+      "language teaching",
+      "almanca",
+      "yabancı dil"
+    ]
+  },
+  {
+    "kod": "teknoloji-tasarim",
+    "ad": "Teknoloji ve Tasarım",
+    "sorguEn": "design and technology education makerspace school",
+    "sorguTr": "teknoloji ve tasarım dersi",
+    "anahtarlar": [
+      "design and technology",
+      "makerspace",
+      "maker education",
+      "design thinking",
+      "3d print",
+      "teknoloji ve tasarım"
+    ]
+  },
+  {
+    "kod": "din-kulturu",
+    "ad": "Din Kültürü ve Ahlak Bilgisi",
+    "sorguEn": "religious education school teaching",
+    "sorguTr": "din kültürü ve ahlak bilgisi dersi",
+    "anahtarlar": [
+      "religious education",
+      "values education",
+      "ethics education",
+      "din kültürü",
+      "ahlak bilgisi",
+      "değerler eğitimi"
+    ]
+  },
+  {
+    "kod": "beden-egitimi",
+    "ad": "Beden Eğitimi ve Spor",
+    "sorguEn": "physical education school teaching",
+    "sorguTr": "beden eğitimi dersi",
+    "anahtarlar": [
+      "physical education",
+      "school sport",
+      "physical activity",
+      "beden eğitimi",
+      "okul sporları"
+    ]
+  },
+  {
+    "kod": "gorsel-sanatlar",
+    "ad": "Görsel Sanatlar",
+    "sorguEn": "art education school teaching",
+    "sorguTr": "görsel sanatlar dersi",
+    "anahtarlar": [
+      "art education",
+      "art teacher",
+      "arts education",
+      "visual arts",
+      "görsel sanatlar",
+      "resim dersi"
+    ]
+  },
+  {
+    "kod": "muzik",
+    "ad": "Müzik",
+    "sorguEn": "music education school teaching",
+    "sorguTr": "müzik dersi öğretimi",
+    "anahtarlar": [
+      "music education",
+      "music teacher",
+      "music class",
+      "müzik dersi",
+      "müzik öğret",
+      "müzik eğitimi"
+    ]
+  },
+  {
+    "kod": "okul-yoneticileri",
+    "ad": "Okul Yöneticileri",
+    "sorguEn": "school principal leadership education policy",
+    "sorguTr": "okul müdürü okul yönetimi eğitim politikası",
+    "anahtarlar": [
+      "school leader",
+      "principal",
+      "headteacher",
+      "school administrator",
+      "superintendent",
+      "education policy",
+      "school management",
+      "okul müdür",
+      "okul yönetici",
+      "eğitim politika",
+      "milli eğitim bakan",
+      "mevzuat",
+      "yönetmelik"
+    ]
+  }
+]

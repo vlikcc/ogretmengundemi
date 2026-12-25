@@ -1,0 +1,81 @@
+# Geliştirme kurulumu. Canlı ortam için docker-compose.canli.yml ile birlikte kullanılır (bkz. BENIOKU.md).
+name: ogretmen-gundemi
+
+x-uygulama: &uygulama
+  build: .
+  image: ogretmen-gundemi
+  init: true   # açılış hatasında süreç askıda kalmadan kapanır
+  restart: unless-stopped
+  environment: &ortam
+    ASPNETCORE_ENVIRONMENT: Development
+    ConnectionStrings__Veritabani: Host=veritabani;Database=ogretmengundemi;Username=ogretmengundemi;Password=${VT_SIFRE:?.env dosyasında VT_SIFRE tanımlayın}
+    Site__Adres: ${SITE_ADRES:-http://localhost:8080}
+    Site__YoneticiEposta: ${YONETICI_EPOSTA:-}
+    Site__Iletisim: ${ILETISIM_EPOSTA:-}
+    Eposta__Sunucu: ${EPOSTA_SUNUCU:-eposta}
+    Eposta__Port: ${EPOSTA_PORT:-1025}
+    Eposta__Tls: ${EPOSTA_TLS:-false}
+    Eposta__Kullanici: ${EPOSTA_KULLANICI:-}
+    Eposta__Sifre: ${EPOSTA_SIFRE:-}
+    Eposta__GonderenAdres: ${EPOSTA_GONDEREN:-bildirim@ogretmengundemi.test}
+    Pdf__Adres: http://gotenberg:3000
+    YapayZeka__Saglayici: ${YZ_SAGLAYICI:-Deneme}
+    YapayZeka__Gemini__Anahtar: ${GEMINI_ANAHTAR:-}
+    YapayZeka__Claude__Anahtar: ${CLAUDE_ANAHTAR:-}
+    YapayZeka__Yerel__Adres: ${YEREL_MODEL_ADRES:-}
+    YapayZeka__Yerel__Model: ${YEREL_MODEL:-}
+    Depo__Tur: ${DEPO_TUR:-Yerel}
+    Depo__Adres: ${DEPO_ADRES:-}
+    Depo__Bolge: ${DEPO_BOLGE:-us-east-1}
+    Depo__Kova: ${DEPO_KOVA:-}
+    Depo__Anahtar: ${DEPO_ANAHTAR:-}
+    Depo__Gizli: ${DEPO_GIZLI:-}
+  volumes: [dosyalar:/veri]
+  depends_on:
+    veritabani: { condition: service_healthy }
+
+services:
+  web:
+    <<: *uygulama
+    environment: { <<: *ortam, Gorev: web }
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/saglik"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  isci:
+    <<: *uygulama
+    environment: { <<: *ortam, Gorev: isci }
+
+  veritabani:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ogretmengundemi
+      POSTGRES_USER: ogretmengundemi
+      POSTGRES_PASSWORD: ${VT_SIFRE:?.env dosyasında VT_SIFRE tanımlayın}
+    ports: ["127.0.0.1:5442:5432"]
+    volumes: [veritabani:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ogretmengundemi"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  gotenberg:
+    image: gotenberg/gotenberg:9
+    restart: unless-stopped
+    ports: ["127.0.0.1:3010:3000"]
+
+  # Geliştirmede giden e-postaları yakalar: http://localhost:8025
+  eposta:
+    image: axllent/mailpit
+    restart: unless-stopped
+    ports: ["127.0.0.1:8025:8025", "127.0.0.1:1025:1025"]
+
+volumes:
+  veritabani:
+  dosyalar:

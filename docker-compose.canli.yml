@@ -1,0 +1,37 @@
+# Canlı ortam farkları: HTTPS vekili, dışarıya kapalı portlar, gerçek e-posta sunucusu.
+x-canli: &canli
+  ASPNETCORE_ENVIRONMENT: Production
+  Site__Vekil: "true"
+  Site__Adres: https://${ALAN_ADI:?ALAN_ADI tanımlayın}
+  Eposta__Sunucu: ${EPOSTA_SUNUCU:?EPOSTA_SUNUCU tanımlayın}
+  Eposta__Port: ${EPOSTA_PORT:-587}
+  Eposta__Tls: ${EPOSTA_TLS:-true}
+  Eposta__GonderenAdres: ${EPOSTA_GONDEREN:?EPOSTA_GONDEREN tanımlayın}
+  YapayZeka__Saglayici: ${YZ_SAGLAYICI:?YZ_SAGLAYICI tanımlayın}
+
+services:
+  web:
+    environment: *canli
+    ports: !reset []
+  isci:
+    environment: *canli
+  veritabani:
+    ports: !reset []
+  gotenberg:
+    ports: !reset []
+  eposta:
+    profiles: [kapali]
+  vekil:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      ALAN_ADI: ${ALAN_ADI}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - sertifika:/data
+    depends_on:
+      web: { condition: service_healthy }
+
+volumes:
+  sertifika:
