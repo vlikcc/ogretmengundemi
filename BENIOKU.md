@@ -37,6 +37,20 @@ docker compose up -d --build
 
 `.env` içinde `COMPOSE_FILE` satırını açın, "Yalnızca canlı ortam" bölümünü doldurun ve alan adını sunucuya yönlendirin. Caddy HTTPS sertifikasını kendisi alır.
 
+### Dokploy
+
+Dokploy'da "Compose" servisi açıp dosya yolunu `./docker-compose.dokploy.yml` yapın. Alan adını `og-web` servisine, 8080 portuna bağlayın. Environment bölümü:
+
+| Değişken | Açıklama |
+| --- | --- |
+| `VT_SIFRE` | Veritabanı şifresi. İlk kurulumdan sonra değiştirmeyin. |
+| `ALAN_ADI` | Başında `https://` olmadan alan adı |
+| `YONETICI_EPOSTA` | Yönetici olacak hesabın adresi; o adresle kayıt olmadan önce girin |
+| `EPOSTA_SUNUCU`, `EPOSTA_PORT`, `EPOSTA_KULLANICI`, `EPOSTA_SIFRE`, `EPOSTA_GONDEREN` | SMTP bilgileri. Boşken doğrulama e-postası gitmez, kimse hesap açamaz. |
+| `CLAUDE_ANAHTAR` | Boşken kaynaklar taranır, içerik kuyrukta bekler. |
+
+Değişikliklerden sonra "Deploy" düğmesine basın.
+
 Yayından önce:
 
 - Aydınlatma ve açık rıza metinleri taslaktır (`frontend/src/app/sayfa/hukuki.ts`). Hukukçu incelemesinden sonra güncelleyin.

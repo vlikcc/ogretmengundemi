@@ -1,0 +1,69 @@
+# Dokploy kurulumu. HTTPS'i ve alan adını Dokploy'un Traefik vekili sağlar; hiçbir port dışarı açılmaz.
+# Servis adları, sunucudaki öteki projelerle karışmasın diye "og-" ile başlar.
+x-uygulama: &uygulama
+  image: ogretmen-gundemi
+  init: true
+  restart: unless-stopped
+  volumes: [dosyalar:/veri]
+  depends_on:
+    og-veritabani: { condition: service_healthy }
+
+x-ortam: &ortam
+  ASPNETCORE_ENVIRONMENT: Production
+  ConnectionStrings__Veritabani: Host=og-veritabani;Database=ogretmengundemi;Username=ogretmengundemi;Password=${VT_SIFRE:?VT_SIFRE tanımlayın}
+  Site__Adres: https://${ALAN_ADI:?ALAN_ADI tanımlayın}
+  Site__Vekil: "true"
+  Site__YoneticiEposta: ${YONETICI_EPOSTA:-}
+  Site__Iletisim: ${ILETISIM_EPOSTA:-}
+  Eposta__Sunucu: ${EPOSTA_SUNUCU:-}
+  Eposta__Port: ${EPOSTA_PORT:-587}
+  Eposta__Tls: ${EPOSTA_TLS:-true}
+  Eposta__Kullanici: ${EPOSTA_KULLANICI:-}
+  Eposta__Sifre: ${EPOSTA_SIFRE:-}
+  Eposta__GonderenAdres: ${EPOSTA_GONDEREN:-}
+  Pdf__Adres: http://og-gotenberg:3000
+  YapayZeka__Saglayici: ${YZ_SAGLAYICI:-Claude}
+  YapayZeka__Claude__Anahtar: ${CLAUDE_ANAHTAR:-}
+  YapayZeka__Gemini__Anahtar: ${GEMINI_ANAHTAR:-}
+
+services:
+  og-web:
+    <<: *uygulama
+    build: .
+    environment: { <<: *ortam, Gorev: web }
+    expose: ["8080"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/saglik"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  og-isci:
+    <<: *uygulama
+    pull_policy: never   # imajı og-web derler
+    environment: { <<: *ortam, Gorev: isci }
+    depends_on:
+      og-web: { condition: service_healthy }
+
+  og-veritabani:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ogretmengundemi
+      POSTGRES_USER: ogretmengundemi
+      POSTGRES_PASSWORD: ${VT_SIFRE:?VT_SIFRE tanımlayın}
+    volumes: [veritabani:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ogretmengundemi"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  og-gotenberg:
+    image: gotenberg/gotenberg:9
+    restart: unless-stopped
+
+volumes:
+  veritabani:
+  dosyalar:

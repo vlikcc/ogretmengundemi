@@ -112,9 +112,6 @@ if (ayar.GetValue("Site:Vekil", false))
 
 var app = kurucu.Build();
 var yz = app.Services.GetRequiredService<IOptions<YapayZekaAyari>>().Value;
-// Anahtarsız açılış, deneme içeriklerini yayından kaldırıp yerine yenisini koyamazdı; veritabanına dokunmadan durulur.
-foreach (var ad in yz.Adimlar.Values.Select(x => x.Saglayici).Append(yz.Saglayici).Where(x => x?.ToLowerInvariant() is "claude" or "gemini").Distinct())
-    if (string.IsNullOrWhiteSpace(yz.Bul(ad!).Anahtar)) throw new InvalidOperationException($"{ad} seçili ama anahtarı boş. .env dosyasında {ad!.ToUpperInvariant()}_ANAHTAR alanını doldurun.");
 if (yz.Deneme && app.Environment.IsProduction()) throw new InvalidOperationException("Deneme modu canlı ortamda açılamaz. YapayZeka:Saglayici ayarını Gemini, Claude ya da Yerel yapın.");
 
 if (ayar.GetValue("Site:Vekil", false)) app.UseForwardedHeaders();
